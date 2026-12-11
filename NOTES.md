@@ -30,123 +30,44 @@
 
 ---
 
-<!-- Copy this block for each new day -->
-### Day 2 · Mon 23 Nov 2026: Turn normal error lines into Log Entry
-
+### Day 2 · Mon 23 Nov 2026: Parsing !ENTRY lines into LogEntry
 
 **Goal:**
+- Turn the raw text of an Eclipse `.log` entry (`!ENTRY` + `!MESSAGE` lines) into a `LogEntry` object, and handle broken lines safely.
 
 **What I built:**
+- `LogEntryParser.parse(entryLine, messageLine)` reads the bundle, severity and message from raw log text.
+- `LogParseException`, my own exception for lines that aren't valid `!ENTRY` lines.
+- `LogEntryParserTest` with 3 tests: bundle + severity, message without prefix, and rejecting a truncated line.
 
 **What I learned:**
-
--
+- jshell: Java's interactive console for trying code before writing a class.
+- `split(" ")` cuts a String at each space and returns an array. `split("\\s+")` treats one or more spaces as one separator, so double spaces in a customer log don't shift the indexes.
+- Arrays start at index 0. Reading an index that doesn't exist throws `ArrayIndexOutOfBoundsException`.
+- Everything from `split` is a String. `"4" + 1` gives `"41"` (joins text); `Integer.parseInt("4") + 1` gives `5`.
+- `Integer.parseInt("four")` throws `NumberFormatException`.
+- `substring("!MESSAGE ".length())` is better than `substring(9)`: no magic number, and it explains itself.
+- Single responsibility: `LogEntry` holds data, `LogEntryParser` reads text. If the log format changes, only the parser changes.
+- A method's parameters should be its real inputs: the parser takes raw lines, not values that were already parsed.
+- `return null` as a temporary placeholder compiles, but leads to `NullPointerException`. Java 17 says which variable was null ("because entry is null").
+- Failure vs Error in test results: Failure = an assertion ran and the value was wrong. Error = an exception crashed the test.
+- `assertThrows(X.class, () -> ...)` checks that code throws an exception. `() -> ...` is a lambda: code passed in to run later.
+- Custom exception: `extends RuntimeException` means "is a kind of"; `super(message)` passes the message to the parent class.
+- `return` gives back a normal result; `throw` stops the method and signals an error. `new` creates an object from a class.
+- Validate before you use: check `parts.length < 3` before reading `parts[2]`.
+- Test inputs must match the assertions, and different tests should use different inputs so hard-coded shortcuts get caught.
+- zsh: `!` inside double quotes triggers history expansion. Use single quotes in commit messages that contain `!`.
+- Maven output: the useful part is in `Results:` above `BUILD FAILURE`. Fix the first compile error first; later ones are often knock-on effects.
 
 **What confused me / still unclear:**
+-
 
 **Link to Katalon:**
+- Customer `.metadata/.log` files can be truncated or corrupted. A tool that reads them must fail with a clear message, not a raw `ArrayIndexOutOfBoundsException`.
+- Studio stack traces on Java 17 include the "because ... is null" detail. Look for it in tickets.
 
 **Commits:**
-
----
-
-## Concepts
-
-Short definitions in my own words, grouped by area. One line + one example each.
-
-### Java
-
-| Concept | My explanation | Example |
-| --- | --- | --- |
-| Class | | |
-| Constructor | | |
-| `private` | | |
-| `final` | | |
-| Immutability | | |
-
-### Maven
-
-| Concept | My explanation | Example |
-| --- | --- | --- |
-| `pom.xml` | | |
-| groupId / artifactId / version | | |
-| `-SNAPSHOT` | | |
-| Lifecycle phases | | |
-| Dependency scope | | |
-| `~/.m2` local repository | | |
-
-### Testing
-
-| Concept | My explanation | Example |
-| --- | --- | --- |
-| JUnit `@Test` | | |
-| Arrange / Act / Assert | | |
-| TDD | | |
-| Refactoring under tests | | |
-
-### Git
-
-| Concept | My explanation | Example |
-| --- | --- | --- |
-| Working directory / index / history | | |
-| `.gitignore` | | |
-| `git rm --cached` | | |
-| `git reset` | | |
-| Remote / `origin` | | |
-
-### Katalon internals
-
-| Concept | My explanation | Where I saw it |
-| --- | --- | --- |
-| Eclipse `.metadata/.log` format | | |
-| Eclipse severity (1 / 2 / 4) | | |
-| "Last good → first failing hop" | | |
-
----
-
-## Error log
-
-Every error I hit, how I read it, and the fix. This is how I train my debugging.
-
-| Date | Error (first line) | What it actually meant | Fix | Lesson |
-| --- | --- | --- | --- | --- |
-| 23 Nov | `Unknown lifecycle phase "run"` | | | |
-| 23 Nov | `invalid method declaration; return type required` | | | |
-| 23 Nov | `incompatible types: int cannot be converted to String` | | | |
-| 23 Nov | `missing return statement` | | | |
-| 23 Nov | `cannot find symbol: class LogEntry` | | | |
-| 23 Nov | `git rm` un-tracked every file | | | |
-
----
-
-## Design decisions
-
-Why I built things the way I did. Interviewers ask "why?" more than "what?".
-
-| Date | Decision | Options I considered | Why I chose this |
-| --- | --- | --- | --- |
-| | | | |
-
----
-
-## Interview questions I can answer
-
-- [ ] What's the difference between the JDK and the JVM?
-- [ ] What happens when you run `mvn test`?
-- [ ] Why would a library have `test` scope?
-- [ ] Explain TDD and when you'd use it.
-- [ ] Why make fields `private final`?
-- [ ] What's the difference between `git reset` and `git rm --cached`?
-- [ ] Walk me through how you'd debug a failing KRE run in CI.
-
----
-
-## Questions to ask a mentor
-
+- 6297397 (LogEntryParser + tests)
 -
 
 ---
-
-## Resources I found useful
-
--

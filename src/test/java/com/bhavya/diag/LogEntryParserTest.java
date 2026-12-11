@@ -36,4 +36,11 @@ class LogEntryParserTest {
         assertEquals(1, entry.getSeverity());
     }
 
+    @Test
+    void rejectsEntryLineMissingSpaceAfterPrefix() {
+        assertThrows(LogParseException.class, () ->
+            parser.parse("!ENTRYcom.kms.katalon.core 3 0     2026-11-20 10:15:32.123", "!MESSAGE Unable to start browser session"));
+    }
+
+
 }

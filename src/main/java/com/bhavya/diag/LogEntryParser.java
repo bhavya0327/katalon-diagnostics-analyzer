@@ -5,7 +5,7 @@ public class LogEntryParser {
         String [] parts = entryLine.split("\\s+");
         // String [] parts = entryLine.split(" ");
 
-        if (parts.length<3) {
+        if (parts.length<3 || !parts[0].equals("!ENTRY")) {
             throw new LogParseException("Not a valid !ENTRY line: "+entryLine+" ");
         }
 

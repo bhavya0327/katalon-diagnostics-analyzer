@@ -27,3 +27,6 @@ replay_pid*
 target/
 # macOS
 .DS_Store
+
+
+!src/test/resources/**/*.log

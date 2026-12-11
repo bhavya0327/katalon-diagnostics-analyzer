@@ -1,0 +1,22 @@
+!SESSION 2026-11-30 09:12:01.123 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=17.0.18
+
+!ENTRY com.kms.katalon.core 1 0 2026-11-30 09:12:03.456
+!MESSAGE Katalon Studio started
+
+!ENTRY com.kms.katalon.composer.execution 2 0 2026-11-30 09:12:10.789
+!MESSAGE Driver chromedriver not found in PATH, using bundled version
+
+!ENTRY com.kms.katalon.core.webui 4 0 2026-11-30 09:13:22.001
+!MESSAGE Unable to start WebDriver session
+!STACK 0
+org.openqa.selenium.SessionNotCreatedException: Could not start a new session
+        at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:123)
+        at com.kms.katalon.core.webui.driver.DriverFactory.open(DriverFactory.java:88)
+
+!ENTRY com.kms.katalon.core.testobject
+!MESSAGE Locator resolution failed for object 'btn_login'
+
+!ENTRY com.kms.katalon.composer.report 1 0 2026-11-30 09:14:05.222
+!MESSAGE Report generated
